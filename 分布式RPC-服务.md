@@ -1,6 +1,7 @@
 ### Dubbo 
 #### [模块结构](http://dubbo.incubator.apache.org/zh-cn/docs/user/preface/architecture.html)
 ![dubbo 组件](images/dubbo.png)
+
 |  节点 | 角色说明 |
 | --- | --- |
 | Provider  | 暴露服务的服务提供方 |
