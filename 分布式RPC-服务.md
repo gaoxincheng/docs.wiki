@@ -19,4 +19,14 @@
 || Dubbo | safa-rpc |
 | --- | --- | --- |
 |调用方式| sync\future\callback\oneway | sync\future\callback\oneway |
-| 协议 | dubbo\hessian\json | bolt\dubbo\hession\json\protocol buf |
+| 协议 | hessian\json | \hession2\json\protobuf |
+
+### 主要功能点
+
+|| Dubbo | safa-rpc |
+| --- | --- | --- |
+| 注册中心 | Y | Y |
+|  服务提供方 | Y | Y |
+|  服务消费方 | Y | Y |
+|  监控中心 | Y | Y |
+|  负载均衡 | Y | Y |
