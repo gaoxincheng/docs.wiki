@@ -13,3 +13,10 @@
 ### sofa-rpc
 #### [模块结构](https://www.sofastack.tech/sofa-rpc/docs/Structure-Intro)
 ![sofa 模块](images/sofa-1.png)
+
+### Dubbo & sofa-rpc RPC
+
+|| Dubbo | safa-rpc |
+| --- | --- | --- |
+|调用方式| sync\future\callback\oneway | sync\future\callback\oneway |
+| 协议 | dubbo\hessian\json | bolt\dubbo\hession\json\protocol buf |
