@@ -19,7 +19,7 @@
 || Dubbo | safa-rpc |
 | --- | --- | --- |
 |调用方式| sync\future\callback\oneway | sync\future\callback\oneway |
-| 协议 | hessian\json | \hession2\json\protobuf |
+| 协议 | hessian\json | hession2\json|
 
 ### 主要功能点
 
