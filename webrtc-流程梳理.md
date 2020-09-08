@@ -16,9 +16,9 @@
 - *webrtc\voice_engine\voe_base_impl.cc* 的`RecordedDataIsAvailable` 方法被调用
 - *webrtc\voice_engine\voe_base_impl.cc* `ProcessRecordedDataWithAPM` 会做语音包处理，该方法会调用TransmitMixer 进行混音、编码等操作
     - *webrtc\voice_engine\transmit_mixer.cc* 中的`PrepareDemux`会生成`AudioFrame`，并调`AudioProcess`模块对语音帧处理
-        - *webrtc\modules\audio_processing\audio_processing_impl.cc* 的`ProcessStream`会执行自动增益(AGC)、高斯过滤、回声抑制(AEC)、静音检测(VAD)等处理
+        - *webrtc\modules\audio_processing\audio_processing_impl.cc* 的`ProcessStream`会执行自动增益(AGC)、高斯过滤、回声抑制(AEC近端数据处理)、静音检测(VAD)等处理
     - *webrtc\voice_engine\transmit_mixer.cc* 中 `EncodeAndSend`的会做编码并发送
-        - *webrtc_android\webrtc\voice_engine\channel.cc* 中 `EncodeAndSend` 回调用`AudioCoding`模块对语音帧处理，等待发送，会有底层语音包发送线程定时获取该语音帧（`AudioFrame`）进行网络发送
+        - *webrtc_android\webrtc\voice_engine\channel.cc* 中 `EncodeAndSend` 会调用`AudioCoding`模块对语音帧处理，等待发送，会有底层语音包发送线程定时获取该语音帧（`AudioFrame`）进行网络发送
 
 
 ### 语音播放(AudioTrack)
@@ -28,4 +28,4 @@
 - *webrtc\modules\audio_device\audio_device_buffer.cc* 会调用`RequestPlayoutData`获取播放数据
 - *webrtc\voice_engine\voe_base_impl.cc* `NeedMorePlayData`的方法会被调用
 - *webrtc\voice_engine\voe_base_impl.cc* `GetPlayoutData`的方法会获取底层混音后的数据
-    - *webrtc_android\webrtc\voice_engine\output_mixer.cc* 会调用混音模块、`AudioProcess`模块(AEC会对收到的逆向流做处理)等处理
+    - *webrtc_android\webrtc\voice_engine\output_mixer.cc* 会调用混音模块、`AudioProcess`模块(AEC远端数据处理)等处理
