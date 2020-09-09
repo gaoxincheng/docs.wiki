@@ -29,3 +29,12 @@
 - *webrtc\voice_engine\voe_base_impl.cc* `NeedMorePlayData`的方法会被调用
 - *webrtc\voice_engine\voe_base_impl.cc* `GetPlayoutData`的方法会获取底层混音后的数据
     - *webrtc_android\webrtc\voice_engine\output_mixer.cc* 会调用混音模块、`AudioProcess`模块(AEC远端数据处理)等处理
+
+## IOS webrtc声音采集与播放流程梳理
+
+### IOS webrtc不同点
+
+- IOS 采集和播放都是通过系统自带的AudioUnit音频库处理的，具体参考 *webrtc\modules\audio_device\ios\audio_device_ios.mm* 相关代码
+- AudioUnit支持多个组合，可实现混音和回音消除（AEC-VPIO模式）等功能
+- IOS 系统的AVAudioSession就是用来管理多个APP对音频硬件设备（麦克风，扬声器）的资源使用。AVAudioSession包含多种Category和Mode，Category和Mode组合可适应不同场景。
+- AudioUnit 可以设置音频采集和播放的回调方法
